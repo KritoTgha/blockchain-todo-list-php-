@@ -87,9 +87,39 @@ class Blockchain {
     // Find task in blockchain
     public function findTask($taskId) {
         foreach ($this->chain as $block) {
-            $tasks = is_array($block->getTask()) ? $block->getTask() : [$block->getTask()];
-            foreach ($tasks as $task) {
-                if (isset($task->id) && $task->id == $taskId) {
+            $taskData = $block->getTask();
+
+            // Handle different task data structures
+            if (is_array($taskData)) {
+                // Check if this is an array of task objects
+                foreach ($taskData as $task) {
+                    if (is_array($task) && isset($task['id'])) {
+                        if ($task['id'] == $taskId) {
+                            return [
+                                'block' => $block->toArray(),
+                                'found' => true
+                            ];
+                        }
+                    } elseif (is_object($task) && isset($task->id)) {
+                        if ($task->id == $taskId) {
+                            return [
+                                'block' => $block->toArray(),
+                                'found' => true
+                            ];
+                        }
+                    }
+                }
+            } elseif (is_object($taskData) && isset($taskData->id)) {
+                // Single task object
+                if ($taskData->id == $taskId) {
+                    return [
+                        'block' => $block->toArray(),
+                        'found' => true
+                    ];
+                }
+            } elseif (is_array($taskData) && isset($taskData['id'])) {
+                // Single task array
+                if ($taskData['id'] == $taskId) {
                     return [
                         'block' => $block->toArray(),
                         'found' => true
