@@ -1,50 +1,343 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+/* General Styles */
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-.container {
-    width: 50%;
-    margin: 50px auto;
-    background-color: #fff;
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
     padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color: #333;
 }
-h1 {
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
     text-align: center;
 }
-.task-form {
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Blockchain Status */
+.blockchain-info {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid #e9ecef;
+}
+
+.blockchain-info h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat .label {
+    display: block;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.stat .value {
+    display: block;
+    font-size: 1.2em;
+    color: #667eea;
+    font-weight: 700;
+}
+
+.stat .value.valid {
+    color: #28a745;
+}
+
+.stat .value.invalid {
+    color: #dc3545;
+}
+
+.stat .value.hash {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    word-break: break-all;
+}
+
+/* Task Section */
+.task-section {
+    padding: 20px;
+}
+
+#task-form {
     display: flex;
-    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 20px;
 }
-.task-form input {
-    width: 80%;
-    padding: 10px;
-    border: 1px solid #ddd;
+
+#task-form input {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
 }
-.task-form button {
-    padding: 10px 20px;
+
+#task-form input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn-add {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
     border: none;
-    background-color: #28a745;
-    color: #fff;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
-.task-list ul {
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Tasks Container */
+.tasks-container {
+    padding: 20px;
+}
+
+.tasks-container h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+#task-list {
     list-style: none;
-    padding: 0;
 }
-.task-list li {
-    padding: 10px;
-    border: 1px solid #ddd;
-    margin-bottom: 5px;
+
+#task-list li {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
 }
-.task-list button {
+
+#task-list li:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+#task-list li.blockchain-task {
+    border-left: 4px solid #28a745;
+    background: #f0fff4;
+}
+
+#task-list .task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#task-list button {
+    padding: 8px 15px;
     border: none;
-    background: none;
+    border-radius: 5px;
     cursor: pointer;
-    color: red;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.editTask {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.editTask:hover {
+    background-color: #e0a800;
+}
+
+.deleteTask {
+    background-color: #dc3545;
+    color: white;
+}
+
+.deleteTask:hover {
+    background-color: #c82333;
+}
+
+.verifyTask {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.verifyTask:hover {
+    background-color: #138496;
+}
+
+/* Blockchain Verified Badge */
+.blockchain-verified {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-left: 10px;
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification.success {
+    border-left: 4px solid #28a745;
+}
+
+.notification.error {
+    border-left: 4px solid #dc3545;
+}
+
+.notification.warning {
+    border-left: 4px solid #ffc107;
+}
+
+.notification.info {
+    border-left: 4px solid #17a2b8;
+}
+
+.notification-content {
+    padding: 20px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.notification p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Footer */
+footer {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    #task-form {
+        flex-direction: column;
+    }
+
+    #task-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #task-list .task-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .notification {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
 }

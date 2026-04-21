@@ -5,5 +5,24 @@ USE todolist;
 CREATE TABLE tasks (
     id INT(11) AUTO_INCREMENT PRIMARY KEY,
     task VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    blockchain_verified BOOLEAN DEFAULT FALSE,
+    block_hash VARCHAR(255) NULL,
+    block_index INT NULL
+);
+
+CREATE TABLE blockchain_transactions (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    task_id INT(11) NOT NULL,
+    block_hash VARCHAR(255) NOT NULL,
+    action VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE
+);
+
+CREATE TABLE blockchain_stats (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    stat_key VARCHAR(100) NOT NULL UNIQUE,
+    stat_value TEXT NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
